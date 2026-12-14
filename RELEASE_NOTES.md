@@ -1,3 +1,17 @@
+# OpenControl Client 1.6.5
+
+## Русский
+
+- VPN до входа повторяет чтение сохранённой конфигурации после ошибки службы Windows. После неудачного подключения служба продолжает попытки, а для ошибок пароля, сертификата и других постоянных ошибок использует пятиминутную паузу.
+- Ссылка «Домашняя страница» открывает сайт OpenControl на языке интерфейса.
+- Если при входе Explorer ещё не принимает значки, клиент оставляет окно доступным и повторяет регистрацию значка в трее.
+
+## English
+
+- Before-sign-in VPN retries reading its saved configuration after an error. The service keeps trying after a failed connection, with a five-minute cooldown for password, certificate, and other persistent errors.
+- The Home page link opens the OpenControl website in the interface language.
+- If Explorer is not ready to accept tray icons at sign-in, the client keeps its window accessible and retries tray registration.
+
 # OpenControl Client 1.6.4
 
 ## Русский
