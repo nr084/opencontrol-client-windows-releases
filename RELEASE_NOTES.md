@@ -1,3 +1,21 @@
+# OpenControl Client 1.6.6
+
+## Русский
+
+- Если Windows ещё запускает службу VPN, клиент повторно запрашивает её состояние в течение 30 секунд. При входе пользователя служба запускает отложенное подключение сразу, как только прочитает настройки.
+- Если сервер не завершил начальную передачу маршрутов за 45 секунд или настройка сети не продвигается 60 секунд, клиент завершает попытку и очищает свои маршруты. VPN до входа повторяет подключение.
+- Если после обрыва ранее работавшего туннеля сервер отклоняет вход, клиент повторяет его один раз через 15 секунд. При повторном отказе обычное подключение останавливается, а служба до входа продолжает попытки с паузой в пять минут. Сообщение об отказе больше не утверждает, что пароль неверный.
+
+Проверено автоматическими тестами. Перезагрузка Windows и обрыв действующего VPN вручную не проверялись.
+
+## English
+
+- The client retries the VPN service status check for up to 30 seconds while Windows starts. At sign-in, the service starts a pending VPN connection as soon as it can read its settings.
+- If the initial route list is incomplete after 45 seconds or network setup stalls for 60 seconds, the client ends the attempt and cleans up its routes. Before-sign-in VPN tries again.
+- If the server rejects sign-in after an established tunnel drops, the client retries once after 15 seconds. A second rejection stops a regular connection. Before-sign-in VPN continues at five-minute intervals. The message no longer assumes the password is wrong.
+
+Covered by automated tests. A Windows reboot and interruption of a live VPN were not tested manually.
+
 # OpenControl Client 1.6.5
 
 ## Русский
