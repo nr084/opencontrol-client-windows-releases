@@ -1,3 +1,23 @@
+# OpenControl Client 1.6.7
+
+## Русский
+
+- После сна клиент повторно связывается со службой. Для VPN до входа он проверяет профиль и возвращается к наблюдению за уже работающим туннелем. Обычное подключение восстанавливается после временной потери связи со службой, если ранее оно было установлено.
+- Служба пропускает накопившиеся обновления статуса. Краткая задержка при пробуждении больше не обрывает канал через две секунды.
+- Если маршрут к серверу изменился, клиент завершает старую попытку и заново выбирает сетевой интерфейс. Настройка маршрутов без прогресса ограничена 15 секундами. Большие списки продолжают применяться порциями.
+- VPN до входа быстрее повторяет настройку адаптера при временных ошибках Windows. В окне видна причина задержки. Обрыв сети при проверке сертификата обрабатывается отдельно от отказа в доверии.
+
+Проверено автоматическими тестами, включая задержку чтения статуса через локальный канал Windows. Сон и холодный запуск компьютера вручную не проверялись.
+
+## English
+
+- After wake, the client reconnects to the service. It checks the profile before resuming observation of a before-sign-in tunnel. A previously established regular connection can recover from temporary loss of service communication.
+- The service skips missed status updates and tolerates a slow reader beyond the previous two-second timeout.
+- If the route to the VPN server changes, the client ends the stale attempt and selects an interface again. A stalled route setup times out after 15 seconds. Large route lists continue in batches while progressing.
+- Before-sign-in VPN retries temporary adapter setup failures sooner. The window shows the cause of the delay. Network interruptions during TLS negotiation are handled separately from certificate trust failures.
+
+Automated tests include a delayed reader on a Windows named pipe. Sleep and cold boot were not tested manually.
+
 # OpenControl Client 1.6.6
 
 ## Русский
