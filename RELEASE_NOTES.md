@@ -1,3 +1,21 @@
+# OpenControl Client 1.6.8
+
+## Русский
+
+- Если VPN до входа в Windows получает ошибку протокола, служба завершает очистку и повторяет подключение через 3, 6, 12 и 24 секунды, затем каждые 30 секунд. Успешное подключение или другая ошибка сбрасывает эту последовательность.
+- В окне подключения виден обратный отсчёт. Журнал показывает этап сбоя без записи содержимого пакетов. Отключение отменяет ожидание.
+- Для отказов авторизации и ошибок проверки сертификата сохранены прежние интервалы.
+
+Проверено автоматическими тестами. Холодный запуск Windows с реальным VPN вручную не проверялся.
+
+## English
+
+- After a protocol error, before-sign-in VPN completes cleanup and retries after 3, 6, 12 and 24 seconds, then every 30 seconds. A successful connection or a different error resets this sequence.
+- The connection window shows a countdown. The activity log records the failure stage without packet contents. Disconnect cancels the wait.
+- Sign-in rejections and certificate verification failures retain their existing retry intervals.
+
+Covered by automated tests. A Windows cold boot with a live VPN was not tested manually.
+
 # OpenControl Client 1.6.7
 
 ## Русский
